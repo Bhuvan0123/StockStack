@@ -67,6 +67,7 @@ function Home() {
                                     <td>{product.stockQuantity}</td>
                                     
                                 
+                                <td><Link to={`/edit-product/${product.id}`}>Edit</Link></td>
                                 <td><button onClick={()=>handleDelete(product.id)} className='delete-button'>Delete</button></td>
                                 
                                 </tr>

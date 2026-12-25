@@ -1,6 +1,7 @@
 package com.example.stockstackbackend.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,8 +32,18 @@ public class ProductService {
         return productRepo.findAll();
     }
 
-    public Product getProductById(Long productId){
-        return productRepo.findById(productId).get();
+    public Optional<Product> getProductById(Long productId){
+        return productRepo.findById(productId);
+    }
+
+    // Changes only the details of a product. Its vendor and user stay the same
+    public Optional<Product> updateProduct(Long productId, Product changes){
+        return productRepo.findById(productId).map(product -> {
+            product.setName(changes.getName());
+            product.setPrice(changes.getPrice());
+            product.setStockQuantity(changes.getStockQuantity());
+            return productRepo.save(product);
+        });
     }
 
     public void deleteProduct(Long id){
