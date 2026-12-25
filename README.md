@@ -33,7 +33,8 @@ It allows store owners to efficiently manage products, vendors, orders, and sale
 2. Backend setup:
 
    * Open the Spring Boot project in your IDE (IntelliJ/Eclipse).
-   * Configure **MySQL database** with your credentials.
+   * Create a MySQL database named `stockstack`.
+   * Copy `.env.example` to `.env` and fill in your MySQL username and password.
    * Run the Spring Boot application.
 
 3. Frontend setup:

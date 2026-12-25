@@ -2,3 +2,4 @@
 /.vscode
 /stockstackbackend/.mvn
 /stockstackbackend/target
+.env
