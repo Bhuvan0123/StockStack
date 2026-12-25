@@ -4,22 +4,20 @@
 ## 🧠 Overview
 
 **StockStack** is a full-stack inventory management system for grocery stores, built using **React.js**, **Spring Boot**, and **MySQL**.
-It allows store owners to efficiently manage products, vendors, orders, and sales while providing a user-friendly interface for quick operations.
+Store owners can manage their products and vendors, and see their orders in a table or a chart.
 
 ## 🚀 Features
 
-* **Product Management:** Add, update, view, and delete products.
-* **Vendor Management:** Add, edit, and remove vendors, assign products to vendors.
-* **Order Tracking:** Place orders with multiple products, update order status.
-* **Sales Tracking:** Track product sales over time, visualize trends (Pro feature).
-* **User-specific Data:** Each user has a personal list of products, orders, and vendors.
+* **Products:** Add, view, edit, and delete products, with price and stock quantity.
+* **Vendors:** Add, view, and delete vendors, and assign each product to a vendor.
+* **Orders:** View orders in a table, or see order totals by date in a chart.
+* **REST API:** The React frontend talks to the Spring Boot backend through REST endpoints.
 
 ## 🛠️ Technologies Used
 
-* **Frontend:** React.js, HTML, CSS, JavaScript
+* **Frontend:** React.js, Chart.js, HTML, CSS, JavaScript
 * **Backend:** Spring Boot, Java
 * **Database:** MySQL
-* **Deployment:** REST API integration between frontend and backend
 
 ## ⚙️ Installation & Setup
 
@@ -32,10 +30,15 @@ It allows store owners to efficiently manage products, vendors, orders, and sale
 
 2. Backend setup:
 
-   * Open the Spring Boot project in your IDE (IntelliJ/Eclipse).
+   * Open the `stockstackbackend` folder in your IDE (IntelliJ/Eclipse).
    * Create a MySQL database named `stockstack`.
    * Copy `.env.example` to `.env` and fill in your MySQL username and password.
-   * Run the Spring Boot application.
+   * Run the Spring Boot application. It creates the tables and starts on port 8080.
+   * On a new database, add one starter row, because every vendor is linked to user 1:
+
+     ```sql
+     INSERT INTO users (id, username, password) VALUES (1, 'demo', 'demo');
+     ```
 
 3. Frontend setup:
 
@@ -45,29 +48,29 @@ It allows store owners to efficiently manage products, vendors, orders, and sale
    npm start
    ```
 
-4. Access the application at `http://localhost:3000` in your browser.
+4. Open `http://localhost:3000/home` in your browser.
 
 ## 🖥️ Usage
 
-* Login/Register as a user.
-* Add products and assign vendors.
-* Place orders and track them.
-* View sales (if Pro access enabled).
+* Add a vendor.
+* Add products and choose a vendor for each one.
+* Edit or delete products from the home page.
+* Open the Orders page to see the table and chart.
 
 ## 📁 Project Structure
 
 ```
 StockStack/
 │
-├── backend/               # Spring Boot backend application
+├── stockstackbackend/     # Spring Boot backend application
 ├── frontend/              # React.js frontend application
-├── database/              # MySQL scripts and schema
+├── .env.example           # Database settings to copy into .env
 └── README.md              # Project documentation
 ```
 
 ## 🌟 Future Enhancements
 
-* Add **role-based access control** for admin and staff.
+* Let users **place orders** and update their status from the app.
 * Integrate **barcode scanning** for faster product management.
 * Add **analytics dashboard** for sales trends and insights.
 * Implement **cloud deployment** for remote access.
